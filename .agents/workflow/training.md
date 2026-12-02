@@ -2,15 +2,16 @@
 
 ## 启动与交付
 
+- **正式训练使用远端 GPU。** 按[远端运行](./machines.md#远端运行)准备代码、配置和环境。
 - **用 tmux 启动。** 短训、正式训练和续训都在命名会话中直接运行训练进程。只在 tmux 里看日志不算。
-- **确认 W&B 在线记录指标。** 正式训练遇到连接问题不能擅自切到 `mode="offline"`。续训沿用原 run，排错短训默认关闭 W&B。
-- **稳定启动即可报告。** 默认不需要等到第一个 checkpoint 保存，也不需要等到训练结束。在 [CURRENT](../CURRENT.md) 留下运行位置和接管入口。
+- **启用 W&B，通过镜像在线记录指标。** 在 tmux 的任务启动命令中按[网络约定](machines.md#远端)设置镜像地址并[加载 `WANDB_API_KEY`](credentials.md#按需加载)。正式训练遇到连接问题不能擅自切到 `mode="offline"`。续训沿用原 run，排错短训默认关闭 W&B。
+- **稳定启动即可报告，无需持续跟踪。** 默认不需要等到第一个 checkpoint 保存，也不需要等到训练结束。在 [CURRENT](../CURRENT.md) 留下运行位置和接管入口。
 
 【首次使用时确认：W&B 的 `project` 填什么？若需指定 `entity`，一并填写。】
 
 ## 配方与资源
 
-按研究者指定的[机器](machines.md#本仓库可用机器)和已确认的 [benchmark 配方](../benchmarks/README.md)训练。W&B run 的 `name` 包含版本、任务和 seed。
+按研究者指定的[机器](machines.md#远端-gpu-机器)和已确认的 [benchmark 配方](../benchmarks/README.md)训练。W&B run 的 `name` 包含版本、任务和 seed。
 
 优化吞吐时保持已定的 global batch 和更新预算。优先调整每卡 batch 与梯度累积，再利用剩余显存、改善供数，以训练总耗时衡量收益。
 

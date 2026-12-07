@@ -15,6 +15,4 @@
 | `baseline` | | 对照基线、来源与训练方式（单任务、联合训练、顺序学习等）。顺序学习记录任务顺序。 |
 | `dataset` | | 数据集版本、训练和验证 split、每任务示范数。混合数据时记录各来源及采样比例。 |
 | `init_checkpoint` | | 初始权重版本或 `scratch`，微调时注明可训练模块。 |
-| `train_seeds` | | 训练 seed 清单。 |
-| `train_config` | | 训练入口、代码 commit、配置及覆盖参数，包括 optimizer、learning rate、scheduler、warmup 和训练精度。 |
-| `checkpoint_selection` | | 预定 checkpoint step，或选模所用的验证集与指标。 |
+| `model_version` | | 所训练模型版本号。 |

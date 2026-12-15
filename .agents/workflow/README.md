@@ -3,7 +3,10 @@
 | 当前任务 | 规范 |
 |---|---|
 | 初始化本地项目 | [项目初始化](../../AGENTS.md#项目初始化) |
-| 制定研究计划或接手计划中的任务 | [研究计划与备忘](../plan/README.md) |
+| 开展或接手研究、向研究者汇报 | [研究导读](../research/README.md) |
+| 提炼观察与洞见、梳理启发来源、提出假说 | [探索](../research/README.md#探索) |
+| 为单个假说设计对照实验和判据 | [计划](../research/README.md#计划) |
+| 验证具体假说、根据结果更新研究判断 | [执行](../research/README.md#执行) · [自下而上更新](../research/README.md#自下而上更新) |
 | 项目目录、设计与实现 | [代码开发](development.md) |
 | 查找远端主机和代码目录、准备运行环境 | [机器使用](machines.md) |
 | 访问 GitHub、模型与数据集、W&B | [网络与代理](machines.md#网络与代理) · [服务凭据](credentials.md) |

@@ -3,10 +3,11 @@
 | 当前任务 | 规范 |
 |---|---|
 | 初始化本地项目 | [项目初始化](../../AGENTS.md#项目初始化) |
-| 开展或接手研究、向研究者汇报 | [研究导读](../research/README.md) |
-| 提炼观察与洞见、梳理启发来源、提出假说 | [探索](../research/README.md#探索) |
-| 为单个假说设计对照实验和判据 | [计划](../research/README.md#计划) |
-| 验证具体假说、根据结果更新研究判断 | [执行](../research/README.md#执行) · [自下而上更新](../research/README.md#自下而上更新) |
+| 开展或接手研究、向研究者汇报 | [研究导读](../research/README.md) · [汇报与接续](../research/README.md#汇报与接续) |
+| 讨论研究思想、跨领域调研、比较候选架构 | [方向与选型](../research/README.md#方向与选型) |
+| 复现已有方法、设计完整版本、安排训练与评测 | [复现与版本设计](../research/README.md#复现与版本设计) · [主实验与预算](../research/README.md#主实验与预算) |
+| 判断是否值得做消融、诊断或机制验证 | [局部研究](../research/README.md#局部研究) |
+| 推进实验、根据整体结果决定下一版 | [执行](../research/README.md#执行) · [版本决策](../research/README.md#版本决策) |
 | 项目目录、设计与实现 | [代码开发](development.md) |
 | 查找远端主机和代码目录、准备运行环境 | [机器使用](machines.md) |
 | 访问 GitHub、模型与数据集、W&B | [网络与代理](machines.md#网络与代理) · [服务凭据](credentials.md) |

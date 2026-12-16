@@ -1,5 +1,3 @@
-"""在一张固定合成图上持续训练 30 层 DiT。"""
-
 import argparse
 import itertools
 import os

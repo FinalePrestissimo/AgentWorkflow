@@ -11,7 +11,7 @@ from torch.nn import functional as F
 
 IMAGE_SIZE = 512
 PATCH_SIZE = 4
-WIDTH = 2048
+WIDTH = 1024
 HEADS = 32
 DEPTH = 30
 TIMESTEPS = 1000

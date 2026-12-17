@@ -19,8 +19,8 @@
 | `environment` | | 评测赛道（含仿真 / 真机）、benchmark 版本或 commit、仿真器版本、机器人型号、场景和资产版本、随机化配置。 |
 | `eval_config` | | 评测入口、评测与部署代码 commit、配置及覆盖参数。 |
 | `checkpoint` | | 权重来源或[训练方案](training.md)中的选模规则。每次运行记录实际权重版本及 checkpoint step 或 ID。 |
-| `observation` | | 策略可用的输入、相机视角、分辨率、RGB / depth / proprioception，以及指令或 prompt 的来源与采样方式。注明仅供评测器使用的信息。 |
-| `action` | | 控制方式（关节 / 末端等）、动作归一化、控制频率、预测的 action chunk 长度和每次推理后实际执行的步数。 |
+| `observation` | | 系统对外接收哪些信息、来源和采样方式是什么？例如相机视角、触觉或指令。区分仅供评测器使用的信息。 |
+| `action` | | 系统应输出什么、评测环境怎样使用？例如控制方式、动作归一化、控制频率、预测与实际执行的步数。 |
 | `policy_seed` | | 推理有随机性时记录策略随机种子和相关采样参数。 |
 | `success_criteria` | | 成功条件、提前终止条件、超时如何计分，以及适用时的阶段分。 |
 | `aggregation` | | 主指标、分组方式和 seed、任务、split 的汇总顺序。注明按任务等权或按 episode 汇总。 |

@@ -15,7 +15,7 @@
 
 按指定[机器](machines.md#远端-gpu-机器)和已确认的 [benchmark 配方](../benchmarks/README.md)训练。W&B run 的 `name` 包含方案版本、任务和 seed。标明各组的模型、训练阶段和数据配置差异。
 
-优化吞吐时保持已定的 global batch 和更新预算，调整每卡 batch 与梯度累积、改善供数，以训练总耗时衡量收益。[调参](../research/README.md#广义调参)按约定的验证指标选模。
+按研究问题确定比较条件，[调参](../research/README.md#广义调参)时按约定的验证指标选模。例如，只比较吞吐时，保持已定的 global batch 和更新预算，调整每卡 batch 与梯度累积，以训练总耗时衡量收益。
 
 ## 运行保护与恢复
 

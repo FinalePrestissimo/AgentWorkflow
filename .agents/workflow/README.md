@@ -6,8 +6,8 @@
 |---|---|
 | 初始化项目 | [项目初始化](../../AGENTS.md#项目初始化) |
 | 提炼洞见、确定问题、调研文献 | [上层 · 观点与研究问题](../research/README.md#上层-观点与研究问题) |
-| 复现、比较架构、训练方法或数据组织 | [中层 · 研究方案](../research/README.md#中层-研究方案) · [广义调参](../research/README.md#广义调参) |
-| 分析内部行为、设计干预与消融 | [底层 · 假说与机制](../research/README.md#底层-假说与机制) |
+| 复现、优化或比较解决问题的方法 | [中层 · 研究方案](../research/README.md#中层-研究方案) · [广义调参](../research/README.md#广义调参) |
+| 分析内部行为、安排对照与验收 | [底层 · 假说与机制](../research/README.md#底层-假说与机制) · [实验计划与总表](../research/templates/v0-方案名/experiments/假说与机制.md) |
 | 实现与运行环境 | [代码开发](development.md) · [机器使用](machines.md) · [网络与代理](machines.md#网络与代理) · [凭据](credentials.md) |
 | 安排或接续实验 | [授权与预算](#实验授权与预算) · [Benchmark](../benchmarks/README.md) · [训练](training.md) · [评测](evaluation.md) |
 | 记录与交付 | [文档维护](maintenance.md) · [提交推送](git.md#更新后推送) |

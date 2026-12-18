@@ -8,6 +8,8 @@
 
 **研究以回答科学问题为目标。** 不钻研 benchmark 缺陷来提分。负结果和证据不足也可交付。下一轮方向由研究者决定。
 
+**科研监察（可选）**　默认由工作 Agent 独立推进。研究者指定监察 Agent 时，双方按[科研监察](.agents/workflow/supervision.md)平行协作。监察 Agent 独立审查研究方向、实验设计与结论。工作 Agent 在关键节点主动汇报，无需等待监察回复即可继续已授权的工作。
+
 ## 开工与交付
 
 1. 必须先从[工作流导航](.agents/workflow/README.md)阅读相关规范，按 Git 规范[拉取更新](.agents/workflow/git.md#开工前拉取)，再读 [CURRENT](.agents/CURRENT.md)。进入子目录或其他仓库时遵循当地的 `AGENTS.md`。

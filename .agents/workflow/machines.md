@@ -58,6 +58,6 @@ tmux new-session -d -s dit-gpu0 -c "$PWD" \
 
 - **GitHub** 通过对应机器的代理同步项目仓库。
 - **模型和数据集** 由项目确定所需版本及远端存放路径。优先从 ModelScope 获取，缺少所需资源时使用 Hugging Face。前者可以直连，后者通过项目约定的外网代理访问和下载。
-- **W&B 上传** 统一设置 `WANDB_BASE_URL=https://api.bandw.top`，在启动 W&B 客户端前生效。[镜像站说明](https://bandw.top/)
+- **W&B 上传** 统一设置 `WANDB_BASE_URL=https://api.bandw.top` 并直连，在启动 W&B 客户端前生效。[镜像站说明](https://bandw.top/)
 
 按客户端设置代理，例如将 `http_proxy` 和 `https_proxy` 设为约定的 HTTP 代理。服务认证所需的密钥按需从[凭据文件](credentials.md)加载。

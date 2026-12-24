@@ -2,6 +2,7 @@ import argparse
 import itertools
 import os
 import socket
+import sys
 import time
 
 import torch
@@ -81,6 +82,8 @@ class DiT(nn.Module):
 
 
 def train(device, steps=None):
+    if sys.platform == "darwin":
+        raise RuntimeError("macOS 仅用于维护 Git 仓库，请在远端执行机上训练。")
     cuda = device.type == "cuda"
     print(
         f"host={socket.gethostname()} pid={os.getpid()} device={device} "

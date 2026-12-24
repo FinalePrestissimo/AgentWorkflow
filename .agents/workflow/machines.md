@@ -1,5 +1,17 @@
 # 机器使用
 
+**本机（macOS）只维护和同步 Git 仓库。** 在本机编辑和提交代码、配置、文档，通过 SSH 操作远端。所有依赖安装、模型和数据集下载、数据处理、测试、训练、评测、结果分析及实验服务访问均在远端执行。连通性检查和排错也在远端进行，远端受阻时不得改用本机。
+
+## 加载环境
+
+在本地、SSH 和 tmux 中，进入仓库根目录后，在**实际运行命令的 Bash 或 Zsh** 中加载一次[项目环境变量](../env.sh)。
+
+```sh
+source .agents/env.sh
+```
+
+脚本自动识别 macOS。随后本机直接运行 Git，远端直接运行需要的命令。独立执行的命令若各自启动新 shell，用 `source .agents/env.sh && 命令`。tmux 在会话内加载，避免沿用旧服务进程的环境。日常使用无需查看配置文件、挑选令牌或手动指定代理。
+
 ## 远端 GPU 机器
 
 【首次使用时确认：本项目可用的远端 GPU 主机有哪些？逐台记录 SSH 入口和项目代码目录的绝对路径。】
@@ -17,7 +29,8 @@
 
 ```sh
 tmux new-session -d -s dit-gpu0 -c "$PWD" \
-  env PYTHONNOUSERSITE=1 CUDA_VISIBLE_DEVICES=0 "$(command -v python)" -B DiT_training/train.py
+  bash -c 'source .agents/env.sh && exec "$@"' _ \
+  env CUDA_VISIBLE_DEVICES=0 "$(command -v python)" -B DiT_training/train.py
 ```
 
 测试使用一条固定的合成样本持续训练 30 层 DiT。部署信息、步数、损失和吞吐量仅在终端打印，不写入 CURRENT，不保存日志、权重或其他文件，不接入 W&B。
@@ -26,9 +39,9 @@ tmux new-session -d -s dit-gpu0 -c "$PWD" \
 
 ## 远端运行
 
-1. 从本机经 SSH 连接选定的 GPU 主机，按[远端运行版本](git.md#远端运行版本)在远端准备本次代码和配置。
+1. 从本机经 SSH 连接选定的 GPU 主机，在远端[加载环境](#加载环境)，按[远端运行版本](git.md#远端运行版本)准备本次代码和配置。首次克隆可先将 `env.sh` 放在远端临时目录，在同目录准备[该机配置](credentials.md)，克隆后将配置移入仓库的 `.agents/`。
 2. 按[环境约定](#环境存储与传输)在目标机准备项目环境，确认该环境可使用分配的 GPU，核对数据、checkpoint 和输出路径，再通过正式入口启动已交办的任务。
-3. 在 [CURRENT](../CURRENT.md) 记录主机、运行目录、代码版本、接管入口和产物位置。按需取回结果，在本地维护研究记录。
+3. 在 [CURRENT](../CURRENT.md) 记录主机、运行目录、代码版本、接管入口和产物位置。在远端查看结果，将结论和远端路径写入仓库。数据、权重和运行产物保留在远端。
 
 ## 设备与职责
 
@@ -39,25 +52,18 @@ tmux new-session -d -s dit-gpu0 -c "$PWD" \
 
 **使用执行机时，按当前代码版本的依赖要求准备独立的项目隔离环境。** 复用兼容的环境，按需创建环境或补齐依赖。变更会影响在跑任务时，为本次运行另建环境。原生库安装到项目环境或局部解包至工作区。
 
-- 安装和运行均设置 `PYTHONNOUSERSITE=1`。将此值写入项目环境和运行入口。
-- 安装 Python 包时设置 `PIP_USER=0`，使用目标环境的 `python -m pip`，禁止 `--user` 安装。
+- [环境入口](#加载环境)已设置 `PYTHONNOUSERSITE=1` 和 `PIP_USER=0`。项目环境和运行入口保留这些设置。
+- 使用目标环境的 `python -m pip` 安装 Python 包，禁止 `--user` 安装。
 
-跨机交接数据和 checkpoint 时，注明主机和路径，传输成功即可，不要检验sha256。
+数据和 checkpoint 在远端执行机之间直接交接，注明主机和路径，传输成功即可，不要检验sha256。
 
 ## 网络与代理
 
-### 本地
+【首次使用时确认：各台需要访问外网的远端机器使用哪个代理？将该机可达的协议、主机和端口写入[机器配置](credentials.md)。】
 
-本机访问 GitHub 等外网时使用 Clash 混合代理 `127.0.0.1:7897`。HTTP 和 HTTPS 请求的代理地址为 `http://127.0.0.1:7897`，SOCKS5 客户端使用 `socks5h://127.0.0.1:7897`。
+[环境入口](#加载环境)按操作系统配置当前 shell 及其子进程。
 
-**大型权重和数据集直接在远端执行机下载和保存。**
+- **macOS** 仅为 GitHub HTTPS 仓库同步设置可用代理。清除实验服务凭据，禁用 W&B、Hugging Face 联网和 Git LFS 自动下载。其他遵循代理变量的外部 HTTP(S) 请求指向本机回环地址的保留端口。
+- **远端** 通过该机代理访问 GitHub 和 Hugging Face，直连 [W&B 镜像](https://bandw.top/) `https://api.bandw.top` 和 ModelScope。客户端沿用环境设置，避免用命令行或 SDK 参数覆盖路由。
 
-### 远端
-
-【首次使用时确认：项目初始化时确定各台需要访问外网的远端机器使用的代理，记录该机器可达的协议、主机和端口。】
-
-- **GitHub** 通过对应机器的代理同步项目仓库。
-- **模型和数据集** 由项目确定所需版本及远端存放路径。优先从 ModelScope 获取，缺少所需资源时使用 Hugging Face。前者可以直连，后者通过项目约定的外网代理访问和下载。
-- **W&B 上传** 统一设置 `WANDB_BASE_URL=https://api.bandw.top` 并直连，在启动 W&B 客户端前生效。[镜像站说明](https://bandw.top/)
-
-按客户端设置代理，例如将 `http_proxy` 和 `https_proxy` 设为约定的 HTTP 代理。服务认证所需的密钥按需从[凭据文件](credentials.md)加载。
+模型和数据集由项目确定所需版本和远端存放路径。优先从 ModelScope 获取，缺少所需资源时使用 Hugging Face。

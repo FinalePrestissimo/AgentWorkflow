@@ -13,11 +13,12 @@
 ## 开工与交付
 
 1. 必须先从[工作流导航](.agents/workflow/README.md)阅读相关规范，按 Git 规范[拉取更新](.agents/workflow/git.md#开工前拉取)，再读 [CURRENT](.agents/CURRENT.md)。进入子目录或其他仓库时遵循当地的 `AGENTS.md`。
-2. 在本地维护代码、配置和文档。**研究者明确授权后才启动训练或评测。** 正式实验经 SSH 在约定的远端 GPU 上执行。按授权和预算连续推进，无需逐组请示。
-3. 本地与执行机通过同一 GitHub 仓库同步。更新后在本地[提交并推送](.agents/workflow/git.md#更新后推送)。发现额外维护事项先与研究者商量，另开会话前在 CURRENT 留下接续点。
+2. **本机（macOS）只维护和同步 Git 仓库。** 每个新 shell 在仓库根目录先执行 `source .agents/env.sh`，脚本自动识别 macOS。安装依赖、访问 W&B 等实验服务、下载模型和数据集、处理数据及运行测试均经 SSH 在[远端执行机](.agents/workflow/machines.md)完成。
+3. **研究者明确授权后才在远端启动训练或评测。** 按授权和预算连续推进，无需逐组请示。
+4. 本地与执行机通过同一 GitHub 仓库同步。更新后在本地[提交并推送](.agents/workflow/git.md#更新后推送)。发现额外维护事项先与研究者商量，另开会话前在 CURRENT 留下接续点。
 
 ## 项目初始化
 
-确认 [GitHub 仓库和分支](.agents/workflow/git.md#同步目标)。使用远端时确认[机器、代码目录](.agents/workflow/machines.md#远端-gpu-机器)和[代理](.agents/workflow/machines.md#网络与代理)，按需创建[凭据文件](.agents/workflow/credentials.md)供研究者填写。
+确认 [GitHub 仓库和分支](.agents/workflow/git.md#同步目标)。使用远端时确认[机器和代码目录](.agents/workflow/machines.md#远端-gpu-机器)，按[机器配置](.agents/workflow/credentials.md)一次性配置代理和服务凭据。
 
 遇到 `【首次使用时确认：…】`，用到再问，就地替换。已有答案直接沿用。其他入口见[文档导航](.agents/README.md)。

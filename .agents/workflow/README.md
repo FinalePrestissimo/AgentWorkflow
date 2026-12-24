@@ -9,7 +9,7 @@
 | 记录研究者的观察、洞见和问题 | [上层 · 观点与研究问题](../research/README.md#上层-观点与研究问题) |
 | 调研文献、设计与比较方案、复现和优化 | [中层 · 研究方案](../research/README.md#中层-研究方案) · [广义调参](../research/README.md#广义调参) |
 | 分析内部行为、安排对照与验收 | [底层 · 假说与机制](../research/README.md#底层-假说与机制) · [实验计划与总表示例](../research/example/v0-未来图像引导/experiments/跨模态交互.md) |
-| 实现与运行环境 | [代码开发](development.md) · [机器使用](machines.md) · [网络与代理](machines.md#网络与代理) · [凭据](credentials.md) |
+| 实现与运行环境 | [代码开发](development.md) · [机器使用](machines.md) · [网络与代理](machines.md#网络与代理) · [机器配置](credentials.md) |
 | 安排或接续实验 | [授权与预算](#实验授权与预算) · [Benchmark](../benchmarks/README.md) · [训练](training.md) · [评测](evaluation.md) |
 | 记录与交付 | [文档维护](maintenance.md) · [提交推送](git.md#更新后推送) |
 

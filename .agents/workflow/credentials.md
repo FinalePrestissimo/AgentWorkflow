@@ -1,21 +1,34 @@
-# 服务凭据
+# 机器配置
 
-服务凭据放置在 `.agents/credentials.env`。研究者参照模板手动填写需要的字段，使用 UTF-8 编码，每行写成 `变量名=值`，等号后的文本按原样读取。凭据文件由 `.agents/.gitignore` 排除，同一机器上的独立工作区可复用这份文件。 [凭据模板](../credentials.env.example)
+日常只需在当前 shell [加载环境](machines.md#加载环境)。入口通过 `uname -s` 识别 macOS，无需配置机器角色。本机只配置 Git，在远端执行机上填写实验服务凭据。
 
-## 按需加载
+## 每台机器配置一次
 
-Agent 以 `python3 .agents/with-credentials.py 变量名 -- 命令及参数` 调用需要认证的命令。多个变量名用空格分开。加载器只从凭据文件注入指定字段，通过环境变量传给目标命令。字段缺失或为空时，加载器只提示要填写的字段名。
-
-Agent 通过加载器使用凭据，排错时只查看字段名。目标命令能读取收到的凭据，应选用可信的认证客户端或项目入口。凭据文件的访问权限由系统决定，拥有文件读取权限的 Agent 仍可直接读取文件。
-
-GitHub CLI 直接读取 `GH_TOKEN`。经 HTTPS 同步私有仓库时，可在该次 Git 命令中使用 `gh` 作为凭据助手。先按[网络约定](machines.md#网络与代理)设置代理，再运行命令。
+在仓库根目录用[模板](../credentials.env.example)创建 `.agents/credentials.env`，已有文件直接沿用。该文件已由 [.gitignore](../.gitignore) 排除。
 
 ```sh
-python3 .agents/with-credentials.py GH_TOKEN -- git \
-  -c credential.https://github.com.helper= \
-  -c 'credential.https://github.com.helper=!gh auth git-credential' pull --ff-only
+(umask 077 && cp -n .agents/credentials.env.example .agents/credentials.env)
 ```
 
-ModelScope、Hugging Face 和 W&B 按凭据模板加载对应字段。项目代码需要显式传入令牌时，从进程环境读取。远端训练在 tmux 会话内调用加载器并启动项目入口。
+研究者填写需要的字段。使用 UTF-8 编码，每行写 `变量名=值`，等号后的内容按原样读取，不加 `export` 或引号。空值沿用该机已有环境。同机独立工作区可在初始化时将 `AGENT_CREDENTIALS_FILE` 设为原配置文件的绝对路径。
 
-同机独立工作区可在运行加载器时用 `AGENT_CREDENTIALS_FILE` 指定已登记项目代码目录下的凭据文件绝对路径。
+### Git 同步
+
+两端均可使用已有 Git 认证，或填写 `GH_TOKEN` 供 GitHub HTTPS 同步。脚本只设置当前进程树的 Git 配置。macOS 默认使用 Clash 的 `http://127.0.0.1:7897`，可通过文件中的 `HTTPS_PROXY` 或 `HTTP_PROXY` 更换 Git 代理。沿用默认值和已有认证时，本机无需创建配置文件。
+
+### 远端执行
+
+远端在文件中填写该机可达的代理，或沿用登录环境的 HTTP、HTTPS 代理。入口自动导出大小写两套代理变量。
+
+| 字段 | 作用 |
+|---|---|
+| `HTTP_PROXY` | 该机的 HTTP 代理地址，含协议和端口。默认同时用于 HTTP 和 HTTPS |
+| `HTTPS_PROXY` | HTTPS 请求需要单独的代理时填写 |
+| `SOCKS_PROXY` | 供 SOCKS 客户端使用 |
+| `NO_PROXY` | 额外直连的主机或域名，以逗号分隔。自动合并已有名单和[内置直连项](machines.md#网络与代理) |
+| `MODELSCOPE_API_TOKEN`、`HF_TOKEN` | ModelScope 和 Hugging Face 的访问令牌 |
+| `WANDB_API_KEY`、`WANDB_PROJECT`、`WANDB_ENTITY` | W&B 认证和项目归属 |
+
+## 凭据保护
+
+加载后的子进程可以读取已配置的凭据。只在可信的项目 shell 中加载，避免输出环境、凭据文件或令牌值。排错时只检查字段是否已设置，缺项时请研究者在该机补填。

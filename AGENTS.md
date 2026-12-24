@@ -13,7 +13,7 @@
 ## 开工与交付
 
 1. 必须先从[工作流导航](.agents/workflow/README.md)阅读相关规范，按 Git 规范[拉取更新](.agents/workflow/git.md#开工前拉取)，再读 [CURRENT](.agents/CURRENT.md)。进入子目录或其他仓库时遵循当地的 `AGENTS.md`。
-2. 每个新 shell 在仓库根目录执行 `source .agents/env.sh`，认证和代理自动配置。**Mac 只同步代码，下载和实验均在[远端](.agents/workflow/machines.md)执行。**
+2. 每个新 shell 在仓库根目录执行 `source .agents/env.sh`，认证和代理自动配置。**Mac 只同步代码，下载和实验均在远端执行。** 见[常用服务调用示例](.agents/workflow/machines.md#常用服务)。
 3. **研究者明确授权后才在远端启动训练或评测。** 按授权和预算连续推进，无需逐组请示。
 4. 本地与执行机通过同一 GitHub 仓库同步。更新后在本地[提交并推送](.agents/workflow/git.md#更新后推送)。发现额外维护事项先与研究者商量，另开会话前在 CURRENT 留下接续点。
 

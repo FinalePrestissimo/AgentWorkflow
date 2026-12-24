@@ -10,6 +10,32 @@ source .agents/env.sh
 
 macOS 仅同步 Git 仓库。安装、下载、服务访问、测试和实验都在远端完成。
 
+## 常用服务
+
+加载成功后按下表调用，无需设置代理或在命令中传入密钥。下载示例中的 `ORG/NAME`、`REV` 和 `DIR` 分别替换为仓库 ID、指定版本和远端目标目录。
+
+| 任务 | 调用方式 | 认证与配置 |
+|---|---|---|
+| 同步 GitHub 仓库 | `git pull --ff-only`，本机提交后用 `git push` | 已有 Git 认证或 `GH_TOKEN` |
+| 从 [ModelScope](https://github.com/modelscope/modelscope/blob/master/docs/source/command.md#download) 下载 | `modelscope download --model ORG/NAME --revision REV --local_dir DIR`，下载数据集时将 `--model` 换成 `--dataset` | 按需读取 `MODELSCOPE_API_TOKEN` |
+| 从 [Hugging Face](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-download) 下载 | `hf download ORG/NAME --revision REV --local-dir DIR`，下载数据集时追加 `--repo-type dataset` | 按需读取 `HF_TOKEN` |
+| 记录 W&B 指标 | 在[训练](training.md)入口调用 `wandb.init()` | `WANDB_API_KEY`，镜像地址自动设置 |
+| 用 Codex CLI 执行任务 | `codex exec "任务描述"` | [项目入口](../bin/codex)自动传入供应商配置 |
+| 在 Python 中直接调用供应商 API | 按下方示例初始化 [OpenAI 客户端](https://github.com/openai/openai-python#usage) | 显式读取 `CODEX_API_KEY` 和 `CODEX_BASE_URL` |
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["CODEX_API_KEY"],
+    base_url=os.environ["CODEX_BASE_URL"],
+)
+
+def ask_model(model_id, prompt):
+    return client.responses.create(model=model_id, input=prompt).output_text
+```
+
 ## 远端 GPU 机器
 
 【首次使用时确认：本项目可用的远端 GPU 主机有哪些？逐台记录 SSH 入口和项目代码目录的绝对路径。】

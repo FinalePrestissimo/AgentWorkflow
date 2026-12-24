@@ -12,6 +12,6 @@
 
 研究者按[模板](../credentials.env.example)填写原始值，不加引号或 `export`。同机工作区可用 `AGENT_CREDENTIALS_FILE` 指向已有文件的绝对路径。
 
-远端使用自定义 Codex 供应商时，成对填写 `CODEX_API_KEY` 和 `CODEX_BASE_URL`，供应商需支持 Responses API。见[CLI 和 Python 调用示例](machines.md#常用服务)。
+远端使用自定义 Codex 供应商时，成对填写 `CODEX_API_KEY` 和 `CODEX_BASE_URL`，供应商需支持 Responses API。
 
 仅在可信 shell 加载。排错只检查字段是否设置，不输出凭据或完整环境。

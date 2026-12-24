@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# 仅在配置了项目供应商的远端 shell 中启用。密钥只通过环境变量传入。
+set +x
+set -eu
+if [[ $(uname -s) == Darwin ]]; then
+    printf '%s\n' '请在远端执行机使用项目 Codex 供应商。' >&2
+    exit 1
+fi
+: "${CODEX_API_KEY:?请填写 CODEX_API_KEY}"
+: "${CODEX_BASE_URL:?请填写 CODEX_BASE_URL}"
+# URL 会作为 TOML 字面量出现在进程参数中，不接受凭据、查询参数或引号。
+if [[ ! $CODEX_BASE_URL =~ ^https?://[^[:space:]@/?#]+(/[^[:space:]?#]*)?$ || $CODEX_BASE_URL == *"'"* ]]; then
+    printf '%s\n' '请检查 CODEX_BASE_URL，填写不含凭据和查询参数的 API 根地址。' >&2
+    exit 1
+fi
+
+# 找到原有 CLI，即使激活项目虚拟环境改变 PATH 顺序也不会递归调用自身。
+while IFS= read -r cli; do
+    [[ $cli -ef $0 ]] || break
+done < <(type -aP codex)
+if [[ -z ${cli:-} || $cli -ef $0 ]]; then
+    printf '%s\n' '远端 PATH 中找不到 Codex CLI。' >&2
+    exit 127
+fi
+
+exec "$cli" -c 'model_provider="agent_workflow"' \
+    -c "model_providers.agent_workflow={name='AgentWorkflow', base_url='$CODEX_BASE_URL', env_key='CODEX_API_KEY', wire_api='responses'}" \
+    "$@"

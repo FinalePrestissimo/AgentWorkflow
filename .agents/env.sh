@@ -6,6 +6,7 @@ _agent_workflow_git_config() {
 
 _agent_workflow_load_env() {
     local system script file line key value http= https= socks= extra= git_proxy
+    local codex_key= codex_url= bin
     system=$(uname -s) || return 1
     local -a remote_env
     remote_env=(PYTHONNOUSERSITE=1 PIP_USER=0)
@@ -46,6 +47,8 @@ _agent_workflow_load_env() {
             case "$key" in
                 SOCKS_PROXY|socks_proxy) socks=$value ;;
                 NO_PROXY|no_proxy) extra="$extra,$value" ;;
+                CODEX_API_KEY) codex_key=$value ;;
+                CODEX_BASE_URL) codex_url=$value ;;
                 MODELSCOPE_API_TOKEN|HF_TOKEN|WANDB_API_KEY|WANDB_PROJECT|WANDB_ENTITY)
                     remote_env+=("$key=$value") ;;
             esac
@@ -61,7 +64,9 @@ _agent_workflow_load_env() {
         https=$http
         unset SOCKS_PROXY socks_proxy HF_TOKEN HUGGING_FACE_HUB_TOKEN HUGGINGFACE_HUB_TOKEN MODELSCOPE_API_TOKEN
         unset WANDB_API_KEY WANDB_BASE_URL WANDB_PROJECT WANDB_ENTITY WANDB_IDENTITY_TOKEN_FILE
+        unset CODEX_API_KEY CODEX_BASE_URL OPENAI_API_KEY OPENAI_BASE_URL
         export WANDB_MODE=disabled HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 GIT_LFS_SKIP_SMUDGE=1
+        export PIP_NO_INDEX=1 UV_OFFLINE=1
     else
         if [[ -z $http && -z $https ]]; then
             http=${http_proxy:-${HTTP_PROXY:-}}
@@ -88,6 +93,17 @@ _agent_workflow_load_env() {
                 direct+=",$host"
             fi
         done
+
+        # 文件中的供应商地址和密钥只成对使用，避免把旧会话的密钥发给新供应商。
+        if [[ -n $codex_key || -n $codex_url ]]; then
+            export CODEX_API_KEY="$codex_key" CODEX_BASE_URL="$codex_url"
+        fi
+        if [[ -n ${CODEX_BASE_URL:-} || -n $codex_key ]]; then
+            bin=$(CDPATH= cd "$(dirname "$script")/bin" && pwd -P) || return 1
+            if [[ :$PATH: != *":$bin:"* ]]; then
+                export PATH="$bin:$PATH"
+            fi
+        fi
     fi
     export NO_PROXY="$direct" no_proxy="$direct"
     export http_proxy="$http" HTTP_PROXY="$http" https_proxy="$https" HTTPS_PROXY="$https"
